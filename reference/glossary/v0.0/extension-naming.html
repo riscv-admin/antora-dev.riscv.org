@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>RISC-V extension naming conventions :: RISC-V Ratified Specifications Library</title>
-    <link rel="canonical" href="https://riscv-admin.github.io/antora-dev.riscv.org/glossary/v1.0/extension-naming.html">
-    <link rel="prev" href="acronyms.html">
+    <link rel="canonical" href="https://riscv-admin.github.io/antora-dev.riscv.org/glossary/v0.0/extension-naming.html">
+    <link rel="prev" href="extensions.html">
     <meta name="generator" content="Antora 3.1.15">
     <script>
 !function (theme, navWidth) {
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="../../_/css/vendor/asciidoctor-tabs.css">
 
     <meta name="antora-ui-version" content="37c07a57e78e771c7f9bb6489a95499538390cdb"> 
-    <meta name="version" content="v1.0">
+    <meta name="version" content="v0.0">
     <meta name="component" content="glossary">
     <meta name="latest-version" content="false">
     <script>
@@ -96,7 +96,7 @@
   }(localStorage && localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)')?.matches && 'dark'))
 </script>
 <div class="body">
-<div class="nav-container" data-component="glossary" data-version="v1.0"
+<div class="nav-container" data-component="glossary" data-version="v0.0"
   >
   <aside class="nav">
     <div class="panels">
@@ -114,10 +114,10 @@
       <select data-component="glossary" class="select-version">
           <option
             value="index.html"
-            data-version="v1.0"
+            data-version="v0.0"
             
             selected>
-            v1.0
+            v0.0
           </option>
       </select>
     </div>
@@ -125,16 +125,22 @@
   <li class="nav-item" data-depth="5">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="index.html">Glossary</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link"  href="index.html">RISC-V Glossary</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="glossary.html">RISC-V terms</a>
   </li>
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="glossary.html">Terms</a>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="acronyms.html">RISC-V acronyms and abbreviations</a>
   </li>
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="acronyms.html">Acronyms and abbreviations</a>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="extensions.html">RISC-V extension names</a>
   </li>
-  <li class="nav-item is-current-page" data-depth="1">
-    <a class="nav-link"  href="extension-naming.html">Extension naming conventions</a>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link"  href="extension-naming.html">RISC-V extension naming conventions</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -204,10 +210,6 @@
 
 
 
-          <a href="/reference/glossary/v1.0/_attachments/glossary.pdf" title="PDF" class="sidebar-link" download>
-            <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
-            <span>Download PDF</span>
-          </a>
             
       
       <hr class="sidebar-divider">
@@ -233,14 +235,16 @@
   </nav>
 </div>
 <h1 id="page-title" class="page">RISC-V extension naming conventions</h1>
-<div class="sect1">
-<h2 id="extension-naming"><a class="anchor" href="#extension-naming"></a>RISC-V extension naming conventions</h2>
+<div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
 <p>RISC-V ISA extensions follow a consistent naming schema. This chapter summarizes how the abbreviated names are formed. The authoritative rules are defined in the "ISA Extension Naming Conventions" chapter of the RISC-V ISA manual.</p>
 </div>
-<div class="sect2">
-<h3 id="single-letter-names"><a class="anchor" href="#single-letter-names"></a>Single-letter names</h3>
+</div>
+</div>
+<div class="sect1">
+<h2 id="single-letter-names"><a class="anchor" href="#single-letter-names"></a>Single-letter names</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>The base integer ISA and the most common standard extensions use a single letter:</p>
 </div>
@@ -261,8 +265,10 @@
 </ul>
 </div>
 </div>
-<div class="sect2">
-<h3 id="multi-letter-z-extensions"><a class="anchor" href="#multi-letter-z-extensions"></a>Multi-letter Z extensions</h3>
+</div>
+<div class="sect1">
+<h2 id="multi-letter-z-extensions"><a class="anchor" href="#multi-letter-z-extensions"></a>Multi-letter Z extensions</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>Additional standard unprivileged extensions have a name that starts with <code>Z</code> followed by an alphabetical name. The first letter after <code>Z</code> groups the extension with its closest related single-letter category.</p>
 </div>
@@ -331,8 +337,10 @@
 <p>Some <code>Z</code> extensions, such as <code>Zicsr</code> and <code>Zifencei</code>, are not tied to a single-letter extension and are grouped under the base infrastructure category.</p>
 </div>
 </div>
-<div class="sect2">
-<h3 id="privileged-s-extensions"><a class="anchor" href="#privileged-s-extensions"></a>Privileged S extensions</h3>
+</div>
+<div class="sect1">
+<h2 id="privileged-s-extensions"><a class="anchor" href="#privileged-s-extensions"></a>Privileged S extensions</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>Extensions that add privileged or supervisor-architecture state use an <code>S</code> prefix. The second letter narrows the scope.</p>
 </div>
@@ -378,22 +386,25 @@
 </tbody>
 </table>
 </div>
-<div class="sect2">
-<h3 id="non-standard-x-extensions"><a class="anchor" href="#non-standard-x-extensions"></a>Non-standard X extensions</h3>
+</div>
+<div class="sect1">
+<h2 id="non-standard-x-extensions"><a class="anchor" href="#non-standard-x-extensions"></a>Non-standard X extensions</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>Names that start with <code>X</code> denote non-standard, custom, or vendor-defined extensions. Standard extensions ratified by RISC-V International never use the <code>X</code> prefix.</p>
 </div>
 </div>
-<div class="sect2">
-<h3 id="version-numbers-and-isa-strings"><a class="anchor" href="#version-numbers-and-isa-strings"></a>Version numbers and ISA strings</h3>
+</div>
+<div class="sect1">
+<h2 id="version-numbers-and-isa-strings"><a class="anchor" href="#version-numbers-and-isa-strings"></a>Version numbers and ISA strings</h2>
+<div class="sectionbody">
 <div class="paragraph">
 <p>Each extension carries a <code>major.minor</code> version number, for example <code>M2.0</code>. In an ISA name string, single-letter extensions are concatenated, as in <code>RV64IMAFDC</code>, while multi-letter extensions are separated by underscores, as in <code>RV64IMAC_Zicsr_Zba</code>.</p>
 </div>
 </div>
 </div>
-</div>
 <nav class="pagination">
-  <span class="prev"><a href="acronyms.html">Acronyms and abbreviations</a></span>
+  <span class="prev"><a href="extensions.html">RISC-V extension names</a></span>
 </nav>
 </article>  </div>
 </main>

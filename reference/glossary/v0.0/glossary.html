@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>RISC-V terms :: RISC-V Ratified Specifications Library</title>
-    <link rel="canonical" href="https://riscv-admin.github.io/antora-dev.riscv.org/glossary/v1.0/glossary.html">
+    <link rel="canonical" href="https://riscv-admin.github.io/antora-dev.riscv.org/glossary/v0.0/glossary.html">
     <link rel="prev" href="index.html">
     <link rel="next" href="acronyms.html">
     <meta name="generator" content="Antora 3.1.15">
@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="../../_/css/vendor/asciidoctor-tabs.css">
 
     <meta name="antora-ui-version" content="37c07a57e78e771c7f9bb6489a95499538390cdb"> 
-    <meta name="version" content="v1.0">
+    <meta name="version" content="v0.0">
     <meta name="component" content="glossary">
     <meta name="latest-version" content="false">
     <script>
@@ -97,7 +97,7 @@
   }(localStorage && localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)')?.matches && 'dark'))
 </script>
 <div class="body">
-<div class="nav-container" data-component="glossary" data-version="v1.0"
+<div class="nav-container" data-component="glossary" data-version="v0.0"
   >
   <aside class="nav">
     <div class="panels">
@@ -115,10 +115,10 @@
       <select data-component="glossary" class="select-version">
           <option
             value="index.html"
-            data-version="v1.0"
+            data-version="v0.0"
             
             selected>
-            v1.0
+            v0.0
           </option>
       </select>
     </div>
@@ -126,16 +126,22 @@
   <li class="nav-item" data-depth="5">
 <ul class="nav-list">
   <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="index.html">Glossary</a>
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link"  href="index.html">RISC-V Glossary</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link"  href="glossary.html">RISC-V terms</a>
   </li>
-  <li class="nav-item is-current-page" data-depth="1">
-    <a class="nav-link"  href="glossary.html">Terms</a>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="acronyms.html">RISC-V acronyms and abbreviations</a>
   </li>
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="acronyms.html">Acronyms and abbreviations</a>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="extensions.html">RISC-V extension names</a>
   </li>
-  <li class="nav-item" data-depth="1">
-    <a class="nav-link"  href="extension-naming.html">Extension naming conventions</a>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="extension-naming.html">RISC-V extension naming conventions</a>
+  </li>
+</ul>
   </li>
 </ul>
   </li>
@@ -205,10 +211,6 @@
 
 
 
-          <a href="/reference/glossary/v1.0/_attachments/glossary.pdf" title="PDF" class="sidebar-link" download>
-            <i class="fa fa-file-pdf-o" aria-hidden="true"></i>
-            <span>Download PDF</span>
-          </a>
             
       
       <hr class="sidebar-divider">
@@ -234,8 +236,7 @@
   </nav>
 </div>
 <h1 id="page-title" class="page">RISC-V terms</h1>
-<div class="sect1">
-<h2 id="glossary"><a class="anchor" href="#glossary"></a>RISC-V terms</h2>
+<div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
 <p>This glossary includes definitions of terms specific to RISC-V as well as terms that are useful in understanding the architectures and technologies in use by RISC-V contributors and users.</p>
@@ -303,7 +304,7 @@
 <p>The Common Object File Format. Used on Unix SVR3 and by some
 embedded targets, although ELF is normally chosen.</p>
 </dd>
-<dt><a id="confidentialComputing"></a>Confidentail computing</dt>
+<dt><a id="confidentialComputing"></a>Confidential computing</dt>
 <dd>
 <p>A computing paradigm that protects data in use by performing computation in a hardware-based, attested Trusted Execution Environment (TEE).</p>
 </dd>
@@ -319,7 +320,7 @@ embedded targets, although ELF is normally chosen.</p>
 <dd>
 <p>A user-mode application or library instantiation in a TVM. The user-mode application may be supported via a trusted runtime. The user-mode library may be hosted by a surrogate process runtime.</p>
 </dd>
-<dt><a id="conlib"></a>Confidentail library</dt>
+<dt><a id="conlib"></a>Confidential library</dt>
 <dd>
 <p>See <a href="#conapp">Confidential application</a>.</p>
 </dd>
@@ -414,7 +415,7 @@ unique device identifier to locate the Device Context structure.</p>
 </dd>
 <dt><a id="extension"></a>Extension</dt>
 <dd>
-<p>An instructon set that adds customization and specialization to each base integer ISA. An extension is categorized as Standard, Custom, or Non-conforming.</p>
+<p>An instruction set that adds customization and specialization to each base integer ISA. An extension is categorized as Standard, Custom, or Non-conforming.</p>
 </dd>
 <dt><a id="FFH"></a>FFH</dt>
 <dd>
@@ -446,7 +447,7 @@ unique device identifier to locate the Device Context structure.</p>
 </dd>
 <dt><a id="HBI"></a>HBI</dt>
 <dd>
-<p>Hypervisor Binary Interface. An interface for hypervisors to connect the HEE, isolating the hypervisor from details ofthe hardware platform. See 1.1. RISC-V Privileged Software Stack Terminology.</p>
+<p>Hypervisor Binary Interface. An interface for hypervisors to connect the HEE, isolating the hypervisor from details of the hardware platform. See 1.1. RISC-V Privileged Software Stack Terminology.</p>
 </dd>
 <dt><a id="hcounteren"></a>hcounteren</dt>
 <dd>
@@ -474,7 +475,7 @@ unique device identifier to locate the Device Context structure.</p>
 </dd>
 <dt><a id="horizontaltrap"></a>Horizontal trap</dt>
 <dd>
-<p>A trap that stays at the current priviledge mode when triggered.</p>
+<p>A trap that stays at the current privilege mode when triggered.</p>
 </dd>
 <dt><a id="hostbridge"></a>Host Bridge</dt>
 <dd>
@@ -499,7 +500,7 @@ that the implementation enforces. Measured in bits.</p>
 </dd>
 <dt><a id="ICF"></a>ICF</dt>
 <dd>
-<p>Indentical Code Folding. ICF is an optimization to reduce output size by merging read-only sections by not only their names but by their contents. If two read-only sections happen to have the same metadata , actual contents and relocations, they are merged by ICF. It is known as an effective technique, and it usually reduces C++ program&#8217;s size by a few percent or more.</p>
+<p>Identical Code Folding. ICF is an optimization to reduce output size by merging read-only sections by not only their names but by their contents. If two read-only sections happen to have the same metadata , actual contents and relocations, they are merged by ICF. It is known as an effective technique, and it usually reduces C++ program&#8217;s size by a few percent or more.</p>
 </dd>
 <dt><a id="IDsync"></a>ID Synchronization</dt>
 <dd>
@@ -552,7 +553,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 </dd>
 <dt><a id="ISA"></a>ISA</dt>
 <dd>
-<p>Instruction set architecture. Programmer visible state that represence the boundary between hardware and software. Includes operations on that state.</p>
+<p>Instruction set architecture. Programmer visible state that represents the boundary between hardware and software. Includes operations on that state.</p>
 </dd>
 <dt><a id="instructionset"></a>Instruction Set</dt>
 <dd>
@@ -672,7 +673,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 </dd>
 <dt><a id="PLL"></a>PLL</dt>
 <dd>
-<p>Phase-Locked Loop. A control system that generates anoutput signal whose phase is related to the phase of an input signal. PLLs are commonly used to perform clock synthesis.</p>
+<p>Phase-Locked Loop. A control system that generates an output signal whose phase is related to the phase of an input signal. PLLs are commonly used to perform clock synthesis.</p>
 </dd>
 <dt><a id="PLIC"></a>PLIC</dt>
 <dd>
@@ -712,7 +713,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 </dd>
 <dt><a id="PRI"></a>PRI</dt>
 <dd>
-<p>Page Request Interface. A PCIe protocol that enables devices to requeprist OS memory manager services to make pages resident.</p>
+<p>Page Request Interface. A PCIe protocol that enables devices to request OS memory manager services to make pages resident.</p>
 </dd>
 <dt><a id="privileged"></a>Privileged</dt>
 <dd>
@@ -730,7 +731,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 <dd>
 <p>Process soft-context identifier. An identification number used by software to identify a unique address space. The IOMMU may tag IOATC entries with PSCID.</p>
 </dd>
-<dt><a id="pseudoinstructions"></a>Psuedo instructions</dt>
+<dt><a id="pseudoinstructions"></a>Pseudo instructions</dt>
 <dd>
 <p>In support of a core design goal for RISC-V ISAs&#8212;&#8203;high performance&#8212;&#8203;pseudo instructions often include special commands to the assembler. The use of pseudo instructions supports a policy of keeping the instruction set as small as possible, while supporting optimization and adding clarity to software programming. For example, the use of a pseudo instruction enables loading into memory with a 32-bit offset (called big) that is not directly available, because only 16-bit offsets are permitted.</p>
 </dd>
@@ -772,7 +773,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 </dd>
 <dt><a id="RC"></a>RC</dt>
 <dd>
-<p>Root Comple. Follows PCI Express. Part of the SoC that includes the Host Bridge, Root Port, and RCiEP.</p>
+<p>Root Complex. Follows PCI Express. Part of the SoC that includes the Host Bridge, Root Port, and RCiEP.</p>
 </dd>
 <dt><a id="register"></a>Register</dt>
 <dd>
@@ -850,7 +851,7 @@ implementation. ILEN is a multiple of IALIGN and measured in bits.</p>
 </dd>
 <dt><a id="satp"></a>satp</dt>
 <dd>
-<p>Supervisor Address Translation and Protection. XLEN-bit read/write register that controls supervisor-mode address translation and protection and holds the physical page number (PPN) of the root page table&#8212;&#8203;an address space identifer (ASID) that facilitates address-translation fences
+<p>Supervisor Address Translation and Protection. XLEN-bit read/write register that controls supervisor-mode address translation and protection and holds the physical page number (PPN) of the root page table&#8212;&#8203;an address space identifier (ASID) that facilitates address-translation fences
 on a per-address-space basis, and the MODE field, which selects the current address-translation scheme.</p>
 </dd>
 <dt><a id="SysBI"></a>SBI</dt>
@@ -883,7 +884,7 @@ on a per-address-space basis, and the MODE field, which selects the current addr
 </dd>
 <dt><a id="SFENCE"></a>SFENCE</dt>
 <dd>
-<p>Store fence. A store fence orders the processor execution, releative to all memory stores. See 10.2.1 Supervisor Memory-Management Fence Instruction in the Priv ISA manual.</p>
+<p>Store fence. A store fence orders the processor execution, relative to all memory stores. See 10.2.1 Supervisor Memory-Management Fence Instruction in the Priv ISA manual.</p>
 </dd>
 <dt><a id="SHA"></a>SHA</dt>
 <dd>
@@ -899,7 +900,7 @@ on a per-address-space basis, and the MODE field, which selects the current addr
 </dd>
 <dt><a id="SPA"></a>SPA</dt>
 <dd>
-<p>Supervisor Physical Address. Physical address used to to access memory and memory-mapped resources.</p>
+<p>Supervisor Physical Address. Physical address used to access memory and memory-mapped resources.</p>
 </dd>
 <dt><a id="SPDM"></a>SPDM</dt>
 <dd>
@@ -938,7 +939,7 @@ on a per-address-space basis, and the MODE field, which selects the current addr
 </dd>
 <dt class="hdlist1"><a id="TCB"></a>TCB</dt>
 <dd>
-<p>Trusted Compute Base. TCB is the hardware, software, and firmware elements that are trustedby a relying party to protect the confidentiality and integrity of the relying parties' workload data and execution against a defined adversary model. In a system with separate processing elements within a package on a socket, the TCB boundary is the package. In a multi-socket system the Hardware TCB extends across the socket-tosocket interface, and is managed as one system TCB. The software TCB may also extends across multiple sockets.</p>
+<p>Trusted Compute Base. TCB is the hardware, software, and firmware elements that are trusted by a relying party to protect the confidentiality and integrity of the relying parties' workload data and execution against a defined adversary model. In a system with separate processing elements within a package on a socket, the TCB boundary is the package. In a multi-socket system the Hardware TCB extends across the socket-to-socket interface, and is managed as one system TCB. The software TCB may also extends across multiple sockets.</p>
 </dd>
 <dt class="hdlist1"><a id="TEE"></a>TEE</dt>
 <dd>
@@ -969,7 +970,7 @@ environment.</p>
 <dd>
 <p>User mode. The boot mode that runs the application code. Part of Unprivileged. Also called U-mode. See 1.2. Privilege Levels.</p>
 </dd>
-<dt class="hdlist1"><a id="unprivileged"></a>Unpriveleged</dt>
+<dt class="hdlist1"><a id="unprivileged"></a>Unprivileged</dt>
 <dd>
 <p>Unprivileged instructions are those that are generally usable in all privilege modes in all privileged architectures, though behavior can vary, depending on the specific privilege mode and privilege architecture.</p>
 </dd>
@@ -985,7 +986,7 @@ environment.</p>
 <dd>
 <p>Virtual Address Bits. The bits within a virtual address that determine which memory is addressed. See <a href="#NVBITS">NVBITS</a>.</p>
 </dd>
-<dt class="hdlist1"><a id="virtualtraps"></a>Virtical traps</dt>
+<dt class="hdlist1"><a id="virtualtraps"></a>Vertical traps</dt>
 <dd>
 <p>A trap that increases privilege mode when triggered. For example, increasing from U to S.</p>
 </dd>
@@ -1033,8 +1034,8 @@ environment.</p>
 </div>
 </div>
 <nav class="pagination">
-  <span class="prev"><a href="index.html">Glossary</a></span>
-  <span class="next"><a href="acronyms.html">Acronyms and abbreviations</a></span>
+  <span class="prev"><a href="index.html">RISC-V Glossary</a></span>
+  <span class="next"><a href="acronyms.html">RISC-V acronyms and abbreviations</a></span>
 </nav>
 </article>  </div>
 </main>

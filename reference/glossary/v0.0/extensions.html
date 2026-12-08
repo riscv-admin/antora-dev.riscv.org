@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RISC-V extension names :: RISC-V Ratified Specifications Library</title>
+    <link rel="canonical" href="https://riscv-admin.github.io/antora-dev.riscv.org/glossary/v0.0/extensions.html">
+    <link rel="prev" href="acronyms.html">
+    <link rel="next" href="extension-naming.html">
+    <meta name="generator" content="Antora 3.1.15">
+    <script>
+!function (theme, navWidth) {
+  if (theme === 'dark') document.documentElement.classList.add('dark-theme')
+  if (navWidth) document.documentElement.style.setProperty('--nav-width', `${navWidth}px`)
+}(localStorage && localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)')?.matches && 'dark'),
+  localStorage && localStorage.getItem('nav-width'))
+    </script>
+    <link rel="stylesheet" href="../../_/css/site.css">
+    <link rel="stylesheet" href="../../_/css/vendor/asciidoctor-tabs.css">
+
+    <meta name="antora-ui-version" content="37c07a57e78e771c7f9bb6489a95499538390cdb"> 
+    <meta name="version" content="v0.0">
+    <meta name="component" content="glossary">
+    <meta name="latest-version" content="false">
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var title = document.querySelector('h2');
+      if (title && document.title.startsWith('Untitled')) {
+        document.title = title.textContent.trim() + ' :: RISC-V Ratified Specifications Library';
+      }
+    });
+    </script>
+    <link rel="icon" href="../../_/img/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="../../_/img/favicon.ico">
+  </head>
+  <body class="article">
+<div id="dev-banner" class="dev-banner">
+  Welcome to the RISC-V Library Development site. See <a href="https://docs.riscv.org/">https://docs.riscv.org/</a> for the official documentation.
+</div>
+
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://riscv.org">
+        <img class="riscvlogo riscvlogo--light" src="../../_/img/risc-v_logo.svg" alt="RISCV" />
+        <img class="riscvlogo riscvlogo--dark" src="../../_/img/risc-v_logo_white.svg" alt="RISCV" />
+      </a>
+      <div class="navbar-item home">
+        <a class="navbar-link"
+          href="../../home/index.html"
+          aria-label="home"
+          title="home">
+          <img class="home-icon riscvlogo--light" src="../../_/img/library-icon.png" alt="Home" />
+          <img class="home-icon riscvlogo--dark" src="../../_/img/library-icon_white.png" alt="Home" />
+        </a>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+      </div>
+      </div>
+      <div class="navbar-item search hide-for-print search-position" style="padding-left: 0;">
+        <div id="search-field" class="field">
+          <input id="search-input" type="text" placeholder="Search the docs" >
+        </div>
+        <div class="navbar-item" style="padding-left: 0;">
+          <label class="theme-toggler">
+            <input type="checkbox" type="checkbox" id="switch-theme-checkbox" name="switch-theme-checkbox" />
+            <span class="icon"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="moon"
+                class="svg-inline--fa fa-moon moon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                <path fill="currentColor"
+                  d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z">
+                </path>
+              </svg>
+              <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="sun"
+                class="svg-inline--fa fa-sun sun" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path fill="currentColor"
+                  d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z">
+                </path>
+              </svg></span>
+            <span class="text">light</span>
+          </label>
+        </div>
+      </div>
+  </nav>
+</header>
+<script>
+  !function (theme) {
+    if (theme === 'dark') {
+      document.getElementById('switch-theme-checkbox').parentElement.classList.add('active')
+    }
+  }(localStorage && localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)')?.matches && 'dark'))
+</script>
+<div class="body">
+<div class="nav-container" data-component="glossary" data-version="v0.0"
+  >
+  <aside class="nav">
+    <div class="panels">
+      <div class="nav-panel-menu is-active" data-panel="menu">
+        <nav class="nav-menu">
+          <ul class="nav-list" style="padding-left: 0; margin: 0;">
+            <li class="nav-item" style="padding-left: 0;">
+              <a class="nav-link" href="../../home/index.html">RISC-V Specifications</a>
+            </li>
+          </ul>
+<div class="context">
+    <span class="title">RISC-V Glossary</span>
+  </div>
+    <div class="version-box">
+      <select data-component="glossary" class="select-version">
+          <option
+            value="index.html"
+            data-version="v0.0"
+            
+            selected>
+            v0.0
+          </option>
+      </select>
+    </div>
+    <ul class="nav-list">
+  <li class="nav-item" data-depth="5">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link"  href="index.html">RISC-V Glossary</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="glossary.html">RISC-V terms</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="acronyms.html">RISC-V acronyms and abbreviations</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link"  href="extensions.html">RISC-V extension names</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link"  href="extension-naming.html">RISC-V extension naming conventions</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+            <div class="toggle-sm">
+            <button id="nav-toggle-2" class="nav-toggle"></button>
+          </div>
+        </nav>
+      </div>
+      <div class="nav-collapse">
+        <button id="nav-collapse-toggle"><span></span></button>
+      </div>
+    </div>
+    <div class="nav-resize"></div>
+  </aside>
+</div>
+<script>
+!function (sidebar) {
+  var isHome = window.location.pathname.includes('/home/') || window.location.pathname === '/'
+  if (isHome || sidebar) {
+    document.body.classList.add('nav-sm')
+  }
+}(localStorage && localStorage.getItem('sidebar') === 'close')
+</script>
+<main class="article">
+<div class="toolbar" role="navigation">
+  <button id="nav-toggle-1" class="nav-toggle"></button>
+</div>
+  <div class="content">
+<aside class="sidebar">
+  <div class="content">
+    <div
+      class="toc"
+      data-title="RISC-V extension names"
+      data-levels="5"
+    >
+      <div class="toc-menu"></div>
+    </div>
+    <div class="sidebar-links">
+        <a href="https://github.com/riscv/riscv-glossary/issues/new" target="_blank" title="Issues">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="24"
+            viewBox="0 0 24 24"
+            width="24"
+          ><path
+              d="m16 2.012 3 3L16.713 7.3l-3-3zM4 14v3h3l8.299-8.287-3-3zm0 6h16v2H4z"
+            ></path></svg>
+          Report a Problem
+        </a>
+        <a href="https://github.com/riscv/riscv-glossary" target="_blank" title="GitHub">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="512px"
+            id="Layer_1"
+            version="1.1"
+            viewBox="0 0 512 512"
+            width="512px"
+          ><style type="text/css">< .st0{fill-rule:evenodd;clip-rule:evenodd;}
+              ]]></style><g><path
+                class="st0"
+                d="M256,32C132.3,32,32,134.8,32,261.7c0,101.5,64.2,187.5,153.2,217.9c11.2,2.1,15.3-5,15.3-11.1   c0-5.5-0.2-19.9-0.3-39.1c-62.3,13.9-75.5-30.8-75.5-30.8c-10.2-26.5-24.9-33.6-24.9-33.6c-20.3-14.3,1.5-14,1.5-14   c22.5,1.6,34.3,23.7,34.3,23.7c20,35.1,52.4,25,65.2,19.1c2-14.8,7.8-25,14.2-30.7c-49.7-5.8-102-25.5-102-113.5   c0-25.1,8.7-45.6,23-61.6c-2.3-5.8-10-29.2,2.2-60.8c0,0,18.8-6.2,61.6,23.5c17.9-5.1,37-7.6,56.1-7.7c19,0.1,38.2,2.6,56.1,7.7   c42.8-29.7,61.5-23.5,61.5-23.5c12.2,31.6,4.5,55,2.2,60.8c14.3,16.1,23,36.6,23,61.6c0,88.2-52.4,107.6-102.3,113.3   c8,7.1,15.2,21.1,15.2,42.5c0,30.7-0.3,55.5-0.3,63c0,6.1,4,13.3,15.4,11C415.9,449.1,480,363.1,480,261.7   C480,134.8,379.7,32,256,32z"
+              ></path></g></svg>
+          GitHub Project
+        </a>
+
+
+
+
+            
+      
+      <hr class="sidebar-divider">
+      <a href="/glossary/index.html" class="sidebar-link" title="Glossary">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path d="M19 2H5a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm-3 14H8v-2h8v2zm0-4H8v-2h8v2zm0-4H8V6h8v2z"/>
+        </svg>
+        Glossary
+      </a>
+      
+    </div>
+  </div>
+</aside>
+<article class="doc">
+<div class="breadcrumbs-container">
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+    <ul>
+
+      <li><a href="../../home/index.html">RISC-V Specifications</a></li>
+
+              <li><a href="index.html">RISC-V Glossary</a></li>
+                </ul>
+  </nav>
+</div>
+<h1 id="page-title" class="page">RISC-V extension names</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This chapter lists RISC-V ISA extension names in their abbreviated form alongside their long form. The list is derived from the <a href="https://github.com/riscv/riscv-unified-db">RISC-V Unified Database (UDB)</a> and covers the ratified standard extensions.</p>
+</div>
+<div class="paragraph">
+<p>For the naming scheme these abbreviations follow, see Appendix C, ISA Extension Naming Conventions, in the Unprivileged ISA manual.</p>
+</div>
+<table class="tableblock frame-all grid-all stripes-even stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Extension</th>
+<th class="tableblock halign-left valign-top">Long form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Atomic instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">B</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bit Manipulation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">D</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double-precision floating-point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">F</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Single-precision floating-point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">H</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hypervisor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">I</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base integer ISA (RV32I or RV64I)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer multiply and divide</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Q</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quad-Precision Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">S</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sdext</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debug</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sdtrig</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debug triggers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Augmented hypervisor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shcounterenw</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hypervisor counter enable</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shgatpa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SvNNx4 mode supported for all modes supported by Supervisor Address Translation and Protection, as well as Bare</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shtvala</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hypervisor Trap Value provides all needed values</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shvsatpa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Virtual Supervisor Address Translation and Protection supports all modes supported by Supervisor Address Translation and Protection</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shvstvala</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Virtual Supervisor Trap Value provides all needed values</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shvstvecd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Virtual Supervisor Trap Vector Base Address supports Direct mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smaia</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Advanced Interrupt Architecture, M-mode extension</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smcdeleg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance counter delegation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smcntrpmf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cycle and Instret Privilege Mode Filtering</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smcsrind</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine-mode Indirect CSR Access</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smctr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Transfer Records</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smdbltrp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double trap in M-mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smepmp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PMP Enhancements for memory access and execution prevention on Machine mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smmpm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pointer masking for M-mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smnpm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pointer masking for next privilege level less than M-mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smrnmi</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Resumable Non-Maskable Interrupts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smstateen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Machine-mode view of the state-enable extension</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssaia</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Advanced Interrupt Architecture, S-mode extension</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssccfg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor-mode counter configuration</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssccptr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cacheable and coherent main memory page table reads</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sscofpmf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Counter Overflow and Privilege Mode Filtering</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sscounterenw</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Support writeable enables for any supported counter</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sscsrind</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor-mode Indirect CSR Access</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssctr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control Transfer Records</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssdbltrp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double trap for supervisor mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssnpm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pointer masking for next privilege level less than S-mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sspm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pointer masking available in supervisor mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssqosid</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quality-of-Service Identifiers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssstateen</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor-mode view of the state-enable extension</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssstrict</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Unimplemented reserved encodings trap and no non-conforming extensions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sstc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor-mode timer interrupts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sstvala</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supervisor Trap Value provides all needed values</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sstvecd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct exception vectoring</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sstvecv</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vectored exception handling</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssu32xl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">32-bit UXLEN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssu64xl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64-bit UXLEN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ssube</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Big-endian User Mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pointer masking available in user mode</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sv32</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">32-bit virtual address translation (3 level)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sv39</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">39-bit virtual address translation (3 level)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sv48</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">48-bit virtual address translation (4 level)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sv57</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">57-bit virtual address translation (5 level)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svade</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exception on PTE A/D Bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svadu</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hardware Updating of PTE A/D Bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svbare</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bare virtual addressing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svinval</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fine-grained address-translation cache invalidation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svnapot</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Naturally Aligned Power-of-Two Translation Contiguity</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svpbmt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Page-based memory types</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svrsw60t59b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PTE Reserved-for-Software Bits 60-59</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Svvptc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Guarantee visibility of PTE transitions from invalid to valid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">U</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User-mode privilege level</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">V</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Operations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Za128rs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation set size of at most 128 bytes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Za64rs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reservation set size of at most 64 bytes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zaamo</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Load-acquire/Store-release atomic instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zabha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Byte and Halfword Atomic Memory Operations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zacas</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Atomic Compare-and-Swap (CAS) Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zalasr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Atomic Load-Acquire and Store-Release</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zalrsc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Load-Reserved/Store-Conditional Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zama16b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Misaligned load/store/AMO within aligned 16-byte boundaries are atomic</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zawrs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Wait-on-Reservation-Set Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zba</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Address generation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Basic bit-manipulation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Carry-less multiplication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbkb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bit-manipulation for Cryptography</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbkc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Carry-less multiplication for Cryptography</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbkx</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Crossbar permutations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zbs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Single-bit instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zca</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">C instructions excluding floating-point loads/stores</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simple code-size saving instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed double-precision floating-point loads/stores</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zce</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed instructions for microcontrollers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcf</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed single-precision floating-point loads/stores</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zclsd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed Load/Store Pair for RV32</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcmop</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compressed May-Be-Operations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcmp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Complex PUSH/POP and Double Move</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zcmt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Table Jump</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zdinx</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Double-precision floating-point instructions using integer registers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zfa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Additional Floating-Point Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zfbfmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scalar BF16 Converts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zfh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Half-precision floating point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zfhmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal half-precision floating-point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zfinx</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Single-precision floating-point instructions using integer registers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zhinx</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Half-precision floating-point instructions using integer registers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zhinxmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimal support for half-precision floating-point instructions using integer registers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zic64b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64-byte cache blocks</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicbom</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cache-block management instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicbop</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cache-block prefetch</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicboz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cache-block zero instruction</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ziccamoa</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main memory supports all atomics in A extension</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ziccamoc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cacheable and coherent PMAs provide <code>AMOCASQ</code> level PMA support</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ziccif</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main memory supports instruction fetch with atomicity requirement</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicclsm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main memory supports misaligned loads/stores</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ziccrse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main memory supports forward progress on LR/SC sequences</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicfilp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Landing Pad</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicfiss</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Shadow Stack</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicntr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base Counters and Timers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicond</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer Conditional Operations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zicsr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Control and status register instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zifencei</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Instruction fence</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zihintntl</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non-Temporal Locality Hints</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zihintpause</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pause Hint</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zihpm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Hardware Performance Counters</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zilsd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Load/Store Pair for RV32</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zimop</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">May-Be-Operations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Standard Cryptography Extensions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zkn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Algorithm Suite</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zknd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: AES Decryption</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zkne</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: AES Encryption</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zknh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: SHA2 Hashing</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zkr</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entropy Source</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Algorithm Suite</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zksed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Suite: SM4 Block Cipher Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zksh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Suite: SM3 Hash Function Instructions</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zkt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Data-independent execution latency</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zmmul</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Integer multiplication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ztso</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total Store Ordering</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvbb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Basic Bit-manipulation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvbc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Carryless Multiplication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zve32f</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Single-Precision Embedded Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zve32x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Vector Register Length of 32 Bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zve64d</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Double-Precision Embedded Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zve64f</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Single-Precision Embedded Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zve64x</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Vector Register Length of 64 Bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvfbfmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector BF16 Converts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvfbfwma</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector BF16 widening mul-add</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvfh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Half-Precision Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvfhmin</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Extension for Minimal Half-Precision Floating-Point</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Cryptography Bit-manipulation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector GCM/GMAC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkn</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Algorithm Suite</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvknc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Algorithm Suite with carryless multiply</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkned</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: Vector AES Block Cipher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkng</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Algorithm Suite with GCM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvknha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: Vector SHA-2 Secure Hash (SHA-256)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvknhb</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NIST Suite: Vector SHA-2 Secure Hash (SHA-256 + SHA-512)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Algorithm Suite</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvksc</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Algorithm Suite with carryless multiplication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvksed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Suite: SM4 Block Cipher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvksg</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Algorithm Suite with GCM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvksh</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ShangMi Suite: SM3 Secure Hash</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvkt</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector Data-Independent Execution Latency</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl1024b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 1024 bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl128b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 128 bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl256b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 256 bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl32b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 32 bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl512b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 512 bits</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Zvl64b</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vector register length must be at least 64 bits</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<nav class="pagination">
+  <span class="prev"><a href="acronyms.html">RISC-V acronyms and abbreviations</a></span>
+  <span class="next"><a href="extension-naming.html">RISC-V extension naming conventions</a></span>
+</nav>
+</article>  </div>
+</main>
+</div>
+<footer class="footer flex">
+    <div id="footer-buttons" class="footer-buttons">
+        <a href="https://riscv.org/" target="_blank" rel="noopener noreferrer" class="footer-btn">riscv.org</a>
+        <a href="https://tech.riscv.org/" target="_blank" rel="noopener noreferrer" class="footer-btn">Technical Hub</a>
+        <a href="https://riscv.org/code-of-conduct/" target="_blank" rel="noopener noreferrer" class="footer-btn">Code of Conduct</a>
+        <a href="https://riscv.org/privacy-policy/" target="_blank" rel="noopener noreferrer" class="footer-btn">Privacy Policy</a>
+        <a href="https://riscv.org/members/" target="_blank" rel="noopener noreferrer" class="footer-btn">Join RISC-V</a>
+    </div>
+
+    <div id="RISC-V footer">
+     <p class="smallest antialiased">Copyright © RISC-V International®. All rights reserved. RISC-V, RISC-V International, and the RISC-V logos are trademarks of RISC-V International.</p>
+    </div>
+
+</footer>
+<script src="../../_/js/vendor/import.js"></script>
+<script src="../../_/js/site.js"></script>
+<script async src="../../_/js/vendor/highlight.js"></script>
+<script async
+    src="../../_/js/vendor/asciidoctor-tabs.js"
+    data-sync-storage-key="docs:preferred-tab"></script>
+<script src="../../_/js/vendor/lunr.js"></script>
+<script src="../../_/js/search-ui.js" id="search-ui-script" data-site-root-path="../.." data-snippet-length="100" data-stylesheet="../../_/css/search.css"></script>
+<script async src="../../search-index.js"></script>
+
+
+<script
+    src="https://widget.kapa.ai/kapa-widget.bundle.js"
+    data-website-id="58ac5df1-5c38-438f-9e18-ae7f27a22cb0"
+    data-project-name="RISC-V Specifications Library"
+    data-project-color="#4A90A4"
+    data-project-logo="../../_/img/AskAI.png"
+    async></script>
+  </body>
+</html>
